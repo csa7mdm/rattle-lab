@@ -6,7 +6,7 @@
 
 > Unofficial and independent. Not affiliated with Anthropic. Rattle is a research preview and is not security audited.
 
-Full write-up: **[English](docs/ARTICLE.en.md)** | **[العربية](docs/ARTICLE.ar.md)**
+Full write-up: **[English](docs/ARTICLE.en.md)** | **[العربية](docs/ARTICLE.ar.md)**. Short summary: [Español](docs/SUMMARY.es.md) | [日本語](docs/SUMMARY.ja.md) | [简体中文](docs/SUMMARY.zh-CN.md)
 
 ## Same benchmark, three CPUs
 
