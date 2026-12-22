@@ -19,10 +19,13 @@ Here is decompression speed as a multiple of libdeflate for the `rattle-faster` 
 | 42 held-out files, warm process | 1.51x | 1.41x | **1.24x** |
 | 42 held-out files, new process each | 1.28x | 1.25x | **1.09x** |
 | 32 KiB pieces, warm process | 1.42x | 1.29x | **1.20x** |
+| 32 KiB pieces, new process each | 0.76x | not published | **0.64x** |
 | 4 KiB pieces, warm process | 1.01x | 0.92x | **0.88x** |
 | 4 KiB pieces, new process each | 0.35x | not published | **0.36x** |
 
 In raw speed, our first row is 981 MiB/s against 792. The last row is 114 against 320, so libdeflate is about 2.8x faster when every 4 KiB input gets its own process. Our figure there is almost the same as Anthropic's.
+
+These ratios divide geometric means over files. The same report has a stricter "Lead" table that counts files from one download as one. It puts our first row at 1.23x, with a two-standard-error range of 1.16x to 1.30x.
 
 Anthropic says the code was tuned on a single Zen 5 processor. Ours is an older Xeon in a KVM virtual machine, with 3 repeats instead of the default 5. We can't separate the CPU's share of the gap from the VM's.
 

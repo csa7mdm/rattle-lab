@@ -17,10 +17,11 @@ Decompression speed of `rattle-faster` as a multiple of libdeflate, zlib format.
 | 42 held-out files, warm process | 1.51x | 1.41x | **1.24x** |
 | 42 held-out files, new process each | 1.28x | 1.25x | **1.09x** |
 | 32 KiB pieces, warm process | 1.42x | 1.29x | **1.20x** |
+| 32 KiB pieces, new process each | 0.76x | not published | **0.64x** |
 | 4 KiB pieces, warm process | 1.01x | 0.92x | **0.88x** |
 | 4 KiB pieces, new process each | 0.35x | not published | **0.36x** |
 
-Anthropic's columns come from [its benchmark README](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/benchmark/README.md). Ours come from [report.md](evidence/bench/results/report.md): 981 vs 792 MiB/s on the first row. So the headline 1.5x is the best case in this table: whole files, a warm process, and the CPU family the code was tuned on.
+Anthropic's columns come from [its benchmark README](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/benchmark/README.md). Ours come from [report.md](evidence/bench/results/report.md): 981 vs 792 MiB/s on the first row. Each ratio divides the two geometric means over files. The same report also has a "Lead" table that counts files from one download as one, and there the first row is 1.23x, with a two-standard-error range of 1.16x to 1.30x. So the headline 1.5x is the best case in this table: whole files, a warm process, and the CPU family the code was tuned on.
 
 ## Check your own `rattle` binary
 
@@ -44,17 +45,32 @@ A match means you have the same bytes we built twice. It says nothing about whet
 
 ## Reproduce
 
-Needs x86-64 Linux with AVX2, rustup and network access. Upstream says to allow 32 GiB of memory and four to six hours on 12 cores. We had 64 GiB or more and did not measure total memory use.
+Recompute the ratios on this page from the files in `evidence/`, with any Python 3 and no Rattle build:
+
+```bash
+python3 scripts/check-numbers.py
+```
+
+Build the compiler and check the hash. Needs x86-64 Linux with AVX2, rustup and network access. Upstream says to allow 32 GiB of memory and four to six hours on 12 cores. We had 64 GiB or more and did not measure total memory use.
 
 ```bash
 ./scripts/build-from-source.sh   # builds commit 3237c14 and checks the hash
 ```
 
-Built it on other hardware? [Open an issue](https://github.com/csa7mdm/rattle-lab/issues) with your CPU, the hash and the logs. A mismatch is as useful as a match.
+Then run the zlib benchmark the way we did. It took about 31 hours on our VM:
+
+```bash
+cd rattle/rattle/examples/zlib/benchmark
+CORES=2 REPEATS=3 ./run.sh ~/zlib-bench   # writes ~/zlib-bench/results/report.md
+```
+
+The scripts for our own files and for compile speed sit next to their results in `evidence/`. They have our VM's paths in them, so read them as a record of what we ran.
+
+Built it on other hardware? [Report it](https://github.com/csa7mdm/rattle-lab/issues/new?template=build-report.yml) with your CPU, the hash and the logs. A mismatch is as useful as a match.
 
 ## Limits
 
-- One commit, and one VM type per benchmark. The VM was KVM, not bare metal, with 3 repeats where upstream defaults to 5.
+- One commit, and one VM type per benchmark. The VM was KVM, not bare metal, with 3 repeats where upstream defaults to 5. Anthropic's published runs used 4 on AMD and 3 on Intel, on machines that were also busy with other work.
 - We can't say how much of the gap is the CPU and how much is the VM.
 - The third variant, `rattle-assembly`, is not in our results: our CPU lacks AVX-512 extensions it needs.
 - Compile-speed programs are 66 to 103 lines, built with `--unproved`, which carries no guarantee.

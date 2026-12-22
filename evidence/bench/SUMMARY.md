@@ -5,7 +5,7 @@ Decode, warm process, zlib format, MiB/s (geomean of medians), rattle-faster vs 
 - 84 x 32KiB pieces: 812 vs 677 = 1.20x
 - 168 x 4KiB pieces: 348 vs 395 = 0.88x  (rattle slower on small inputs)
 Beaten counts (inputs where another codec is faster, <=1% bigger output): files 74/420, 32KiB 214/840, 4KiB 1215/1680.
-Upstream README claims "about 1.5x libdeflate" for whole files: NOT reproduced here (1.24x on this CPU/VM). Do not publish 1.5x as ours; publish the measured numbers with this caveat.
+Upstream's README says "about 1.5x" for whole files. This CPU and VM gave 1.24x; see the context below before comparing.
 Compress, held-out zlib warm, level 1: rattle-faster 414 MiB/s 29.09% size; libdeflate-gcc 185 MiB/s 28.34%.
 
 ## Correction and context (2026-12-22, from results/report.md)
@@ -13,3 +13,4 @@ Compress, held-out zlib warm, level 1: rattle-faster 414 MiB/s 29.09% size; libd
 - Fresh processes, ours: held-out files 599 vs 551 = 1.09x; 32KiB 310 vs 482 = 0.64x; 4KiB 114 vs 320 = 0.36x (upstream, AMD: 1.28x, 0.76x, 0.35x).
 - Compress level 6, held-out zlib warm: rattle-faster 95 MiB/s at 24.93%; libdeflate-gcc 71 at 25.21%. Level 1: ISA-L (gcc build) 372 at 29.84%.
 - rattle-assembly is absent: upstream's script leaves it out on a CPU that can't run it, and this one has no avx512_vbmi2 or avx512_vpopcntdq.
+- The ratios above divide geometric means over inputs. The "Lead, decoding" table in report.md counts files from one download as one: 1.23 (1.16-1.30) for held-out files, warm.
