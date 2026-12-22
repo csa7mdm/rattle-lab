@@ -1,28 +1,50 @@
-# rattle-lab
+# rattle-lab: we built Anthropic's Rattle compiler from source, twice, and measured it
 
-Independent reproducibility and benchmark notes for Anthropic's Rattle compiler (commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`).
+**Same compiler binary on Intel and AMD, byte for byte. zlib decompression measured at 1.24x libdeflate, against an upstream claim of about 1.5x.**
 
-**Unofficial. Not affiliated with, endorsed by, or sponsored by Anthropic.** Rattle is a research preview; its authors state it is not security audited and that no theorem covers the compiler. Nothing here changes that. See DISCLAIMER.md and NOTICE.
+![Same hash on two CPUs](assets/card-1-en.png)
 
-## What we did (all numbers come from `evidence/`)
-1. Built Rattle from source (`bootstrap.sh`) on two CPU families. Stages 4 and 5 were byte-identical both times.
-   - Intel Xeon 2.80GHz, 30 vCPU: 3:12:24, max RSS about 7.3 GiB
-   - AMD EPYC 7B13, 16 vCPU: 3:29:20, max RSS about 7.3 GiB
-   - Both: `sha256(rattle) = f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0` (111,869,920 bytes)
-2. Compared with third-party prebuilts by hash only (never executed): same hash. See `evidence/HASH-COMPARE.md`.
-3. Upstream zlib benchmark (`examples/zlib/benchmark/run.sh`, CORES=2, REPEATS=3): warm decode on the held-out set is 1.24x libdeflate, not the "about 1.5x" upstream claims; 4 KiB pieces are slower (0.88x). `evidence/bench/`.
-4. Our own data (fresh process, median): decode vs libdeflate-clang: Arabic Wikipedia text 1.31x, English text 1.48x, SQLite 1.28x, JSON 1.06x, small mixed Arabic/English 0.88x. `evidence/own-data/`.
-5. Compile speed on 26 small programs: cold unproved build about 5x faster than `rustc -C opt-level=0`; incremental 21-43x (3 programs, 30 edits). Unproved builds carry no guarantee. `evidence/compile-speed/`.
+> Unofficial and independent. Not affiliated with Anthropic. Rattle is a research preview: not security audited, and no theorem covers the compiler.
+
+Read the full write-up: **[English](docs/ARTICLE.en.md)** | **[العربية](docs/ARTICLE.ar.md)**
+
+## Check your own `rattle` binary
+
+```bash
+sha256sum build/rattle
+# f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  (commit 3237c14, 111,869,920 bytes)
+```
+
+A match means you have the same bytes we built twice. It says nothing about whether the compiler or its proofs are correct.
+
+## Results
+
+![Decompression versus libdeflate](assets/card-2-en.png)
+
+| Question | Measured | Evidence |
+|---|---|---|
+| Reproducible across CPUs? | yes: Intel Xeon and AMD EPYC, stage 4 == stage 5 | [status](evidence/e4-amd/status), [hash compare](evidence/HASH-COMPARE.md) |
+| Build cost | 3h12m (30 vCPU) / 3h29m (16 vCPU), about 7.3 GiB peak | [log](evidence/bootstrap.time) |
+| zlib decode, 42 held-out files | 981 vs 792 MiB/s = 1.24x libdeflate | [benchmark](evidence/bench/SUMMARY.md) |
+| zlib decode, 4 KiB pieces | 0.88x (slower) | same |
+| Our data: Arabic wiki / SQLite / JSON | 1.31x / 1.28x / 1.06x | [own data](evidence/own-data/SUMMARY.md) |
+| Cold unproved build, 26 small programs | about 5x faster than `rustc -C opt-level=0` | [compile speed](evidence/compile-speed/SUMMARY.md) |
+| Incremental, 3 programs, 30 edits | 21-43x faster than `rustc -C incremental` | same |
+
+## Reproduce
+
+x86-64 Linux, internet access, several hours. Our builds peaked near 7.3 GiB of memory.
+
+```bash
+./scripts/build-from-source.sh
+```
+
+Raw timings, scripts and logs are under [`evidence/`](evidence/) and [`scripts/`](scripts/). Ran it on other hardware? [Open an issue](https://github.com/csa7mdm/rattle-lab/issues) with your CPU, hash and logs.
 
 ## Limits
-Single VM type per experiment, small programs, one commit. No binding for Node or other runtimes exists, so any application-level gain is a projection (Amdahl), not a measurement.
 
-## The binary
-The 111 MB `rattle` binary is not in git. Verify any copy yourself: `sha256sum rattle` must equal the hash above. Build it with the upstream `bootstrap.sh`.
+One commit, one VM type per benchmark, small programs for compile speed. Unproved builds carry no guarantee. Application-level gains are projections: no Node binding exists.
 
 ## License
-Our scripts and notes: Apache-2.0 (see LICENSE). Upstream components keep their own licenses: LICENSE-UPSTREAM, LICENSE-MUSL, LICENSE-LIBUNWIND, NOTICE.
 
----
-# rattle-lab (عربي)
-قياسات مستقلة لمترجم Rattle من Anthropic. **غير رسمي ومش تابع لـ Anthropic.** بنينا المترجم من المصدر على Intel وAMD وطلع نفس الـ hash، وقسنا السرعة بأرقامنا. الكسب على فك الضغط 1.24x مش 1.5x، وعلى القطع الصغيرة أبطأ. المترجم نفسه research preview ومش متراجع أمنيًا. كل رقم له ملف في `evidence/`.
+Our scripts and notes: Apache-2.0 ([LICENSE](LICENSE)). Upstream components keep their own licenses: [LICENSE-UPSTREAM](LICENSE-UPSTREAM), [LICENSE-MUSL](LICENSE-MUSL), [LICENSE-LIBUNWIND](LICENSE-LIBUNWIND), [NOTICE](NOTICE). See [DISCLAIMER](DISCLAIMER.md).
