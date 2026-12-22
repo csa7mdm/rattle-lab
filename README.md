@@ -32,6 +32,8 @@ sha256sum build/rattle
 
 A match means you have the same bytes we built twice. It says nothing about whether the compiler or its proofs are correct.
 
+Built it on another CPU? Your name goes on the **[hash board](HASH-BOARD.md)**. We also need native speakers to [review three translations](HASH-BOARD.md#translation-reviewers).
+
 ## Everything we measured
 
 | Question | Measured | Evidence |
