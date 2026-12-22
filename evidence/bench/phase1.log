@@ -1,0 +1,196 @@
+START:2026-12-19T19:20:12Z
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //tests/programs/cat:cat (1 packages loaded, 0 targets configured)
+Analyzing: target //tests/programs/cat:cat (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/programs/cat:cat (2 packages loaded, 1377 targets configured).
+[9 / 59] [Prepa] Running the interface step of //library/core:core
+[11 / 59] Checking the logic of //bazel:checked_logic; 1s processwrapper-sandbox ... (4 actions, 1 running)
+[21 / 59] Checking the logic of //bazel:checked_logic; 2s processwrapper-sandbox ... (3 actions running)
+[24 / 59] Checking the logic of //bazel:checked_logic; 3s processwrapper-sandbox
+[25 / 59] [Prepa] Checking the logic of //bazel:checked_linux_logic
+[26 / 59] Checking the logic of //bazel:checked_linux_logic; 1s processwrapper-sandbox ... (2 actions running)
+[27 / 59] Checking the contracts of //library/core:core; 6s processwrapper-sandbox
+[27 / 59] Checking the contracts of //library/core:core; 17s processwrapper-sandbox
+[28 / 59] [Prepa] Checking the theorem of //library/global:global.tests ... (4 actions, 0 running)
+[30 / 59] Checking the contracts of //library/os:os; 1s processwrapper-sandbox ... (3 actions running)
+[32 / 59] Checking the contracts of //library/os:os; 2s processwrapper-sandbox ... (4 actions running)
+[34 / 59] Checking the theorem of //library/core:core; 3s processwrapper-sandbox ... (5 actions running)
+[36 / 59] Checking the theorem of //library/core:core; 5s processwrapper-sandbox ... (4 actions running)
+[38 / 59] Checking the theorem of //library/core:core; 6s processwrapper-sandbox ... (5 actions running)
+[39 / 59] Checking the theorem of //library/core:core; 7s processwrapper-sandbox ... (5 actions running)
+[42 / 59] Checking the theorem of //library/core:core; 8s processwrapper-sandbox ... (4 actions, 3 running)
+[42 / 59] Checking the theorem of //library/core:core; 10s processwrapper-sandbox ... (4 actions running)
+[43 / 59] Checking the theorem of //library/core:core; 11s processwrapper-sandbox ... (3 actions running)
+[44 / 59] Checking the theorem of //library/core:core; 13s processwrapper-sandbox ... (3 actions, 2 running)
+[44 / 59] Checking the theorem of //library/core:core; 15s processwrapper-sandbox ... (5 actions running)
+[45 / 59] Checking the theorem of //library/core:core; 16s processwrapper-sandbox ... (4 actions running)
+[46 / 59] Checking the theorem of //library/core:core; 23s processwrapper-sandbox ... (4 actions, 3 running)
+[46 / 59] Checking the theorem of //library/core:core; 25s processwrapper-sandbox ... (4 actions running)
+[47 / 59] Checking the theorem of //library/core:core; 27s processwrapper-sandbox ... (3 actions running)
+[48 / 59] Checking the theorem of //library/core:core; 30s processwrapper-sandbox ... (3 actions, 2 running)
+[48 / 59] Checking the theorem of //library/core:core; 32s processwrapper-sandbox ... (3 actions running)
+[49 / 59] Checking the theorem of //library/core:core; 33s processwrapper-sandbox ... (2 actions running)
+[49 / 59] Checking the theorem of //library/core:core; 44s processwrapper-sandbox ... (2 actions running)
+[50 / 59] Checking the theorem of //library/core:core; 52s processwrapper-sandbox ... (3 actions, 1 running)
+[51 / 59] Checking the theorem of //library/core:core; 54s processwrapper-sandbox ... (3 actions running)
+[52 / 59] Checking the theorem of //library/core:core; 56s processwrapper-sandbox ... (2 actions running)
+[52 / 59] Checking the theorem of //library/core:core; 67s processwrapper-sandbox ... (2 actions running)
+[52 / 59] Checking the theorem of //library/core:core; 97s processwrapper-sandbox ... (2 actions running)
+[52 / 59] Checking the theorem of //library/core:core; 157s processwrapper-sandbox ... (2 actions running)
+[53 / 59] Checking the theorem of //library/std:std; 114s processwrapper-sandbox ... (2 actions, 1 running)
+[53 / 59] Checking the theorem of //library/std:std; 115s processwrapper-sandbox ... (2 actions running)
+[53 / 59] Checking the theorem of //library/std:std; 125s processwrapper-sandbox ... (2 actions running)
+[54 / 59] Checking the theorem of //library/std:std; 130s processwrapper-sandbox
+[54 / 59] Checking the theorem of //library/std:std; 141s processwrapper-sandbox
+[55 / 59] [Prepa] Checking the typing of //library/std:std ... (2 actions, 0 running)
+[55 / 59] Checking the typing of //library/std:std; 1s processwrapper-sandbox ... (2 actions running)
+[58 / 59] Checking the typing of //library/std:std; 2s processwrapper-sandbox
+INFO: Found 1 target...
+Target //tests/programs/cat:cat up-to-date:
+  bazel-bin/tests/programs/cat/cat
+INFO: Elapsed time: 269.679s, Critical Path: 268.59s
+INFO: 52 processes: 7 action cache hit, 2 internal, 50 processwrapper-sandbox.
+INFO: Build completed successfully, 52 total actions
+INFO: Running command line: bazel-bin/tests/programs/cat/cat
+hello
+	Command being timed: "bash -c echo hello | bazel run //tests/programs/cat"
+	User time (seconds): 0.25
+	System time (seconds): 0.17
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:29.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1428
+	Voluntary context switches: 10832
+	Involuntary context switches: 21
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+CATEXIT:0
+CATDONE:2026-12-19T19:24:42Z
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //examples/zlib:programs (0 packages loaded, 0 targets configured)
+Analyzing: target //examples/zlib:programs (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //examples/zlib:programs (0 packages loaded, 1407 targets configured).
+[81 / 146] Checking the contracts of //examples/zlib/format:format; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[84 / 146] Checking the theorem of //examples/zlib/cli:cli; 1s processwrapper-sandbox ... (4 actions running)
+[85 / 146] Checking the theorem of //examples/zlib/cli:cli; 2s processwrapper-sandbox ... (6 actions, 3 running)
+[89 / 146] Checking the theorem of //examples/zlib/format:format; 3s processwrapper-sandbox ... (5 actions running)
+[94 / 146] Checking the theorem of //examples/zlib/lemmas:lemmas; 2s processwrapper-sandbox ... (5 actions running)
+[95 / 146] Checking the theorem of //examples/zlib/lemmas:lemmas; 3s processwrapper-sandbox ... (5 actions, 4 running)
+[98 / 146] Checking the theorem of //examples/zlib/lemmas:lemmas; 5s processwrapper-sandbox ... (7 actions running)
+[99 / 146] Checking the theorem of //examples/zlib/lemmas:lemmas; 6s processwrapper-sandbox ... (7 actions running)
+[102 / 146] Checking the theorem of //third_party/adler2/checksum:checksum; 5s processwrapper-sandbox ... (9 actions running)
+[107 / 146] Checking the theorem of //examples/zlib/common:common; 4s processwrapper-sandbox ... (6 actions, 5 running)
+[111 / 146] Checking the theorem of //examples/zlib/common:common; 6s processwrapper-sandbox ... (5 actions running)
+[112 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 4s processwrapper-sandbox ... (5 actions running)
+[113 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 6s processwrapper-sandbox ... (4 actions running)
+[115 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 8s processwrapper-sandbox ... (5 actions running)
+[116 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 10s processwrapper-sandbox ... (5 actions, 4 running)
+[118 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 11s processwrapper-sandbox ... (14 actions, 12 running)
+[122 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 13s processwrapper-sandbox ... (10 actions running)
+[123 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 15s processwrapper-sandbox ... (9 actions running)
+[124 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 17s processwrapper-sandbox ... (8 actions running)
+[125 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 18s processwrapper-sandbox ... (7 actions running)
+[128 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 19s processwrapper-sandbox ... (5 actions running)
+[129 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 20s processwrapper-sandbox ... (4 actions running)
+[130 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 21s processwrapper-sandbox ... (3 actions running)
+[131 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 24s processwrapper-sandbox ... (3 actions, 2 running)
+[132 / 146] Checking the theorem of //examples/zlib/blocks:blocks; 26s processwrapper-sandbox ... (2 actions running)
+[133 / 146] Checking the theorem of //examples/zlib/deflate:deflate; 24s processwrapper-sandbox ... (2 actions running)
+[134 / 146] Checking the theorem of //examples/zlib/deflate:deflate; 26s processwrapper-sandbox
+[135 / 146] [Prepa] Checking the typing of //examples/zlib/deflate:deflate
+[136 / 146] [Prepa] Checking the verdict of //examples/zlib/sized:sized ... (5 actions, 0 running)
+[136 / 146] Checking the verdict of //examples/zlib/sized:sized; 1s processwrapper-sandbox ... (5 actions running)
+INFO: From Checking the verdict of //examples/zlib/sized:sized:
+note: `blocks::wide::put_wide` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::choose` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::measure` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::hash_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::next_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `checksum::block` needs AVX-512, so without `--processor` its body runs and not its machine code
+[137 / 146] Checking the verdict of //examples/zlib/benchmark/drivers/rattle:driver; 7s processwrapper-sandbox ... (5 actions, 4 running)
+INFO: From Checking the verdict of //examples/zlib/decompress:decompress:
+note: `blocks::wide::put_wide` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::choose` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::measure` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::hash_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::next_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `checksum::block` needs AVX-512, so without `--processor` its body runs and not its machine code
+INFO: From Checking the verdict of //examples/zlib/compress:compress:
+note: `blocks::wide::put_wide` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::choose` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::measure` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::hash_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::next_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `checksum::block` needs AVX-512, so without `--processor` its body runs and not its machine code
+INFO: From Checking the verdict of //examples/zlib/round_trip:round_trip:
+note: `blocks::wide::put_wide` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::choose` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::measure` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::hash_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::next_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `checksum::block` needs AVX-512, so without `--processor` its body runs and not its machine code
+[143 / 146] Checking the verdict of //examples/zlib/benchmark/drivers/rattle:driver; 8s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Checking the verdict of //examples/zlib/benchmark/drivers/rattle:driver:
+note: `blocks::wide::put_wide` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::choose` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::wide_plan::measure` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::hash_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `deflate::passes::next_pass` needs AVX-512, so without `--processor` its body runs and not its machine code
+note: `checksum::block` needs AVX-512, so without `--processor` its body runs and not its machine code
+INFO: Found 1 target...
+Target //examples/zlib:programs up-to-date:
+  bazel-bin/examples/zlib/benchmark/drivers/rattle/driver
+  bazel-bin/examples/zlib/compress/compress
+  bazel-bin/examples/zlib/decompress/decompress
+  bazel-bin/examples/zlib/reference/reference
+  bazel-bin/examples/zlib/round_trip/round_trip
+  bazel-bin/examples/zlib/sized/sized
+INFO: Elapsed time: 57.155s, Critical Path: 56.48s
+INFO: 97 processes: 49 action cache hit, 1 internal, 96 processwrapper-sandbox.
+INFO: Build completed successfully, 97 total actions
+	Command being timed: "bazel build //examples/zlib:programs --define=variant=faster"
+	User time (seconds): 0.08
+	System time (seconds): 0.05
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:57.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 994
+	Voluntary context switches: 3592
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+ZLIBEXIT:0
+ZDONE:2026-12-19T19:25:39Z
+PHASE1DONE

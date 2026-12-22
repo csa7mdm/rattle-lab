@@ -1,0 +1,110 @@
+CORES=2 REPEATS=3 FILES= PROGRAMS=
+MIRROR= RUN_UNDER=
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.80GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                7
+BogoMIPS:                                5600.39
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                33 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Vmscape:                   Not affected
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    1 1:1:1:0          yes
+  2    0      0    2 2:2:2:0          yes
+  3    0      0    3 3:3:3:0          yes
+  4    0      0    4 4:4:4:0          yes
+  5    0      0    5 5:5:5:0          yes
+  6    0      0    6 6:6:6:0          yes
+  7    0      0    7 7:7:7:0          yes
+  8    0      0    0 0:0:0:0          yes
+  9    0      0    1 1:1:1:0          yes
+ 10    0      0    2 2:2:2:0          yes
+ 11    0      0    3 3:3:3:0          yes
+ 12    0      0    4 4:4:4:0          yes
+ 13    0      0    5 5:5:5:0          yes
+ 14    0      0    6 6:6:6:0          yes
+ 15    0      0    7 7:7:7:0          yes
+MemTotal:       65836464 kB
+7.0.0-1021-gcp
+glibc 2.39
+/sys/kernel/mm/transparent_hugepage/enabled:always [madvise] never
+/sys/kernel/mm/transparent_hugepage/defrag:always defer defer+madvise [madvise] never
+00598573ae91fb4fdcdc950fcdad3a0f47d6ba76287037aa38c55334c9097bda  programs/isa-l-clang
+36f943db7bb88d798ed574e0051527f9585b95b682e73a56cd621bf52aba18fe  programs/isa-l-gcc
+ac85b2079f4a43f1fb8c846d900899862a4e2f906dccd3a7a63e1be9d5a97af5  programs/lean-zip
+c33de1fa253f90155530d351893bd3c9b2e7553edcc7b2eb974eca28f3c04c0a  programs/lean-zip-pgo-clang
+866e8a8349335632791dd98d893508d6d28ed9746a33d87873adc005429b7855  programs/lean-zip-pgo-gcc
+4beb29c4794807de27297bae4aeeec4524c75f6c8dd54e7aac6e267f5e088730  programs/libdeflate-clang
+5b9b20a372d6eb23b6df1c84e3b249d2290ce64a105dbaa6878981756ef693e4  programs/libdeflate-gcc
+266b7435e415129d159ea7ac5d076a31514704776ced6818666f57201b31372c  programs/miniz_oxide
+8cd9c9f6383acd2ce65a82634cf020cef479115abbe2eeae9b266d799378c823  programs/rattle-assembly
+234b4852d3380f185ca1e8ad44ea0918f3574f7b0f63ced1a11da76a83e90856  programs/rattle-faster
+a0a14f6010da6812a9fe7fb283d0991f7110252bbed77ae688bdbec46fe2daab  programs/rattle-lean-zip
+4a42a70b56e632fa3b36cd687a88b21a7df247ee10c807a92f54600ff7b57c27  programs/zlib-clang
+2efdbf1017427dff5076758e08f7af509167390b464f6eaf532978daa0266cda  programs/zlib-gcc
+117d2a687fcb7f2360f01dafd5909b871f2f223c6592ed69009f73d705e5e80d  programs/zlib-ng-clang
+46fd84c51b417592d70524bcd68ad58089cc3f5056ca23d6606577d8f8ed205e  programs/zlib-ng-gcc
+b1143b01b6cfbe3d0eb9ee5df6bb827b2365acea85db43a017ce03e63f1dc441  programs/zlib-ng-gcc-no-lto
+db8d98114409eafe97dddd1df6039e08ca996d695c3c3e9c60545246fff0b388  programs/zlib-rs
+Sat Dec 19 20:16:37 UTC 2026
+2.54 1.71 1.49 1/382 151237
+2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198
+/sys/fs/cgroup/cpu.stat:usage_usec 7912469000
+/sys/fs/cgroup/cpu.stat:user_usec 7265281000
+/sys/fs/cgroup/cpu.stat:system_usec 647188000
+/sys/fs/cgroup/cpu.stat:nice_usec 3016000
+/sys/fs/cgroup/cpu.stat:core_sched.force_idle_usec 0
+/sys/fs/cgroup/cpu.stat:nr_periods 0
+/sys/fs/cgroup/cpu.stat:nr_throttled 0
+/sys/fs/cgroup/cpu.stat:throttled_usec 0
+/sys/fs/cgroup/cpu.stat:nr_bursts 0
+/sys/fs/cgroup/cpu.stat:burst_usec 0
+Mon Dec 21 02:24:06 UTC 2026
+1.00 1.00 1.00 1/341 1068501
+2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198 2800.198
+/sys/fs/cgroup/cpu.stat:usage_usec 116810971000
+/sys/fs/cgroup/cpu.stat:user_usec 107164775000
+/sys/fs/cgroup/cpu.stat:system_usec 9646196000
+/sys/fs/cgroup/cpu.stat:nice_usec 8791000
+/sys/fs/cgroup/cpu.stat:core_sched.force_idle_usec 0
+/sys/fs/cgroup/cpu.stat:nr_periods 0
+/sys/fs/cgroup/cpu.stat:nr_throttled 0
+/sys/fs/cgroup/cpu.stat:throttled_usec 0
+/sys/fs/cgroup/cpu.stat:nr_bursts 0
+/sys/fs/cgroup/cpu.stat:burst_usec 0

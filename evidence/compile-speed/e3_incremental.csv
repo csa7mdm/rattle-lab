@@ -1,0 +1,7 @@
+program,tool,median_ms,min_ms,max_ms
+todo,rattle-incremental-enter-to-ok,1.6809555,1.53338,2.504266
+todo,rustc-incremental,71.718262,68.799609,75.762519
+search_tree,rattle-incremental-enter-to-ok,3.35602,3.243002,4.230043
+search_tree,rustc-incremental,70.84669650000001,68.058507,72.54972
+bank,rattle-incremental-enter-to-ok,3.0546670000000002,2.922728,3.864614
+bank,rustc-incremental,73.56433150000001,70.807914,75.756943
