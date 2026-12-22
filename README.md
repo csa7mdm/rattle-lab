@@ -1,12 +1,26 @@
-# rattle-lab: we built Anthropic's Rattle compiler from source, twice, and measured it
+# rattle-lab: Anthropic's verified zlib, 1.5x libdeflate on their CPU, 1.24x on ours
 
-**Same compiler binary on Intel and AMD, byte for byte. zlib decompression measured at 1.24x libdeflate, against an upstream claim of about 1.5x.**
+**We built the [Rattle](https://github.com/anthropics/rattle) compiler from source on Intel and on AMD, got the same SHA-256 both times, and ran Anthropic's own zlib benchmark on a CPU it had not published results for. Every log and raw timing is in this repo.**
 
-![Same hash on two CPUs](assets/card-1-en.png)
+![Rattle zlib decompression versus libdeflate on three CPUs](assets/card-2-en.png)
 
-> Unofficial and independent. Not affiliated with Anthropic. Rattle is a research preview: not security audited, and no theorem covers the compiler.
+> Unofficial and independent. Not affiliated with Anthropic. Rattle is a research preview and is not security audited.
 
-Read the full write-up: **[English](docs/ARTICLE.en.md)** | **[العربية](docs/ARTICLE.ar.md)**
+Full write-up: **[English](docs/ARTICLE.en.md)** | **[العربية](docs/ARTICLE.ar.md)**
+
+## Same benchmark, three CPUs
+
+Decompression speed of `rattle-faster` as a multiple of libdeflate, zlib format. Above 1 is faster.
+
+| Input | AMD EPYC 9R45, Zen 5 (Anthropic) | Intel Xeon 6975P-C (Anthropic) | Intel Xeon 2.8 GHz, Cascade Lake (us) |
+|---|---|---|---|
+| 42 held-out files, warm process | 1.51x | 1.41x | **1.24x** |
+| 42 held-out files, new process each | 1.28x | 1.25x | **1.09x** |
+| 32 KiB pieces, warm process | 1.42x | 1.29x | **1.20x** |
+| 4 KiB pieces, warm process | 1.01x | 0.92x | **0.88x** |
+| 4 KiB pieces, new process each | 0.35x | not published | **0.36x** |
+
+Anthropic's columns come from [its benchmark README](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/benchmark/README.md). Ours come from [report.md](evidence/bench/results/report.md): 981 vs 792 MiB/s on the first row. So the headline 1.5x is the best case in this table: whole files, a warm process, and the CPU family the code was tuned on.
 
 ## Check your own `rattle` binary
 
@@ -17,33 +31,34 @@ sha256sum build/rattle
 
 A match means you have the same bytes we built twice. It says nothing about whether the compiler or its proofs are correct.
 
-## Results
-
-![Decompression versus libdeflate](assets/card-2-en.png)
+## Everything we measured
 
 | Question | Measured | Evidence |
 |---|---|---|
-| Reproducible across CPUs? | yes: Intel Xeon and AMD EPYC, stage 4 == stage 5 | [status](evidence/e4-amd/status), [hash compare](evidence/HASH-COMPARE.md) |
-| Build cost | 3h12m (30 vCPU) / 3h29m (16 vCPU), about 7.3 GiB peak | [log](evidence/bootstrap.time) |
-| zlib decode, 42 held-out files | 981 vs 792 MiB/s = 1.24x libdeflate | [benchmark](evidence/bench/SUMMARY.md) |
-| zlib decode, 4 KiB pieces | 0.88x (slower) | same |
-| Our data: Arabic wiki / SQLite / JSON | 1.31x / 1.28x / 1.06x | [own data](evidence/own-data/SUMMARY.md) |
+| Same binary across CPUs? | yes, Intel Xeon and AMD EPYC | [Intel](evidence/status), [AMD](evidence/e4-amd/status) |
+| Same as other people's builds? | yes, two prebuilts and two published hashes | [hash compare](evidence/HASH-COMPARE.md) |
+| Build cost | 3h12m on 30 vCPU, 3h29m on 16 vCPU, largest single process 7.3 GiB | [Intel](evidence/bootstrap.time), [AMD](evidence/e4-amd/SUMMARY.md) |
+| Our own files, decompression vs libdeflate | English text 1.41x, SQLite 1.26x, Arabic Wikipedia 1.25x, JSON 1.05x, one mixed 170 KB file 0.85x | [own data](evidence/own-data/SUMMARY.md) |
 | Cold unproved build, 26 small programs | about 5x faster than `rustc -C opt-level=0` | [compile speed](evidence/compile-speed/SUMMARY.md) |
-| Incremental, 3 programs, 30 edits | 21-43x faster than `rustc -C incremental` | same |
+| Incremental rebuild, 3 programs, 30 edits | 21-43x faster than `rustc -C incremental` | same |
 
 ## Reproduce
 
-x86-64 Linux, internet access, several hours. Our builds peaked near 7.3 GiB of memory.
+Needs x86-64 Linux with AVX2, rustup and network access. Upstream says to allow 32 GiB of memory and four to six hours on 12 cores. We had 64 GiB or more and did not measure total memory use.
 
 ```bash
-./scripts/build-from-source.sh
+./scripts/build-from-source.sh   # builds commit 3237c14 and checks the hash
 ```
 
-Raw timings, scripts and logs are under [`evidence/`](evidence/) and [`scripts/`](scripts/). Ran it on other hardware? [Open an issue](https://github.com/csa7mdm/rattle-lab/issues) with your CPU, hash and logs.
+Built it on other hardware? [Open an issue](https://github.com/csa7mdm/rattle-lab/issues) with your CPU, the hash and the logs. A mismatch is as useful as a match.
 
 ## Limits
 
-One commit, one VM type per benchmark, small programs for compile speed. Unproved builds carry no guarantee. Application-level gains are projections: no Node binding exists.
+- One commit, and one VM type per benchmark. The VM was KVM, not bare metal, with 3 repeats where upstream defaults to 5.
+- We can't say how much of the gap is the CPU and how much is the VM.
+- The third variant, `rattle-assembly`, is not in our results: our CPU lacks AVX-512 extensions it needs.
+- Compile-speed programs are 66 to 103 lines, built with `--unproved`, which carries no guarantee.
+- We did not audit the proofs. The upstream bootstrap script itself ends with "no theorem covers it" about the compiler binary.
 
 ## License
 

@@ -1,27 +1,39 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+<!doctype html><html><meta charset="utf-8"><title>rattle-lab cards</title>
+<!-- Open cards.html#1-en, #1-ar, #2-en or #2-ar at 1200x675. -->
+<style>
 *{box-sizing:border-box;margin:0}body{width:1200px;font-family:"Segoe UI",Tahoma,sans-serif;background:#0f1720;color:#e8eef5}
-.c{width:1200px;height:675px;padding:56px 64px;display:none;flex-direction:column}
-.c.on{display:flex}h1{font-size:46px;line-height:1.35;font-weight:700}h2{font-size:26px;color:#8fb4d9;margin-top:10px;font-weight:400}
+.c{width:1200px;height:675px;padding:52px 64px;display:none;flex-direction:column}
+.c.on{display:flex}h1{font-size:44px;line-height:1.3;font-weight:700}h2{font-size:24px;color:#8fb4d9;margin-top:10px;font-weight:400}
 .mono{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}
 .row{display:flex;align-items:center;gap:20px;margin-top:22px;font-size:26px}
-.tag{width:150px;color:#8fb4d9}.hash{font-size:22px;background:#17222e;padding:12px 18px;border-radius:10px;flex:1;text-align:left}
-.ok{color:#5fd38d;font-size:34px;font-weight:700}.foot{margin-top:auto;font-size:20px;color:#8a98a8}
-.bars{margin-top:26px}.b{display:flex;align-items:center;gap:16px;margin:16px 0;font-size:24px}
-.n{width:290px}.t{flex:1;height:34px;background:#17222e;border-radius:8px;position:relative;direction:ltr}
-.f{height:100%;border-radius:8px}.v{width:90px;font-weight:700;direction:ltr;text-align:left}
-.g{background:#5fd38d}.r{background:#e5736a}.y{background:#8fb4d9}.ref{position:absolute;top:-6px;bottom:-6px;width:3px;background:#fff;left:50%}
+.tag{width:150px;color:#8fb4d9}.hash{font-size:22px;background:#17222e;padding:12px 18px;border-radius:10px;flex:1}
+.ok{color:#5fd38d;font-size:34px;font-weight:700}.foot{margin-top:auto;font-size:19px;line-height:1.45;color:#a3b0bf}
+.bars{margin-top:20px}.b{display:flex;align-items:center;gap:16px;margin:11px 0;font-size:23px}
+.n{width:400px}.t{flex:1;height:32px;background:#17222e;border-radius:8px;position:relative;direction:ltr}
+.f{height:100%;border-radius:8px}.v{width:80px;font-weight:700;direction:ltr;text-align:left}
+.g{background:#5fd38d}.r{background:#e5736a}.y{background:#8fb4d9}.ref{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff}
 </style>
-<div class="c" id="c1"><h1>بنينا Rattle من المصدر على جهازين مختلفين،<br>وطلع نفس الـ hash</h1>
-<h2>مشروع مستقل لقياس لغة Rattle، من نسخة <bdi dir="ltr" class="mono">3237c14</bdi></h2>
-<div class="row"><span class="tag">Intel Xeon</span><span class="hash mono">f33002fb…35747e0</span><span class="ok">✓</span></div>
-<div class="row"><span class="tag">AMD EPYC</span><span class="hash mono">f33002fb…35747e0</span><span class="ok">✓</span></div>
-<div class="row"><span class="tag">نسخ جاهزة (طرف ثالث)</span><span class="hash mono">f33002fb…35747e0</span><span class="ok">✓</span></div>
-<div class="foot">غير رسمي، مش تابعين لـ Anthropic. اللغة نفسها research preview ومش متراجعة أمنيًا.</div></div>
-<div class="c" id="c2"><h1>فك الضغط: Rattle مقابل libdeflate</h1><h2>الخط الأبيض = <bdi dir="ltr">libdeflate 1.00x</bdi>، والشريط الأطول أسرع</h2>
-<div class="bars" id="bars"></div>
-<div class="foot">قياساتنا، وسيط على جهاز واحد لكل تجربة. الادعاء الرسمي حوالي <bdi dir="ltr">1.5x</bdi> ما اتكررش بالكامل: طلع <bdi dir="ltr">1.24x</bdi>.</div></div>
+<div class="c" id="c"></div>
 <script>
-const D=[["نص إنجليزي",1.48],["ويكيبيديا عربي",1.31],["SQLite",1.28],["zlib (مجموعة الاختبار)",1.24],["JSON",1.06],["قطع 4KiB",0.88],["عربي+إنجليزي (170KB)",0.88]];
-document.getElementById("bars").innerHTML=D.map(([n,v])=>`<div class="b"><span class="n">${n}</span><div class="t"><div class="f ${v>=1.2?'g':v>=1?'y':'r'}" style="width:${v/1.6*100}%"></div><i class="ref" style="left:${1/1.6*100}%"></i></div><span class="v">${v.toFixed(2)}x</span></div>`).join("");
-document.getElementById("c"+(location.hash.slice(1)||1)).classList.add("on");
+const [kind,lang]=(location.hash.slice(1)||"1-en").split("-"), ar=lang=="ar", L=s=>`<bdi dir="ltr">${s}</bdi>`;
+document.documentElement.lang=lang; document.documentElement.dir=ar?"rtl":"ltr";
+const H=[["Intel Xeon","Intel Xeon"],["AMD EPYC","AMD EPYC"],["3rd-party builds","نسخ جاهزة (طرف ثالث)"]];
+// Anthropic's rows: rattle-faster in examples/zlib/benchmark/README.md. Ours: evidence/.
+const D=[["Whole files, AMD Zen 5 (Anthropic)",`ملفات كاملة، ${L("AMD Zen 5")} (Anthropic)`,1.51,"y"],
+["Whole files, Xeon 6975P-C (Anthropic)",`ملفات كاملة، ${L("Xeon 6975P-C")} (Anthropic)`,1.41,"y"],
+["Whole files, Xeon Cascade Lake (us)",`ملفات كاملة، ${L("Cascade Lake")} (إحنا)`,1.24,"g"],
+["Arabic Wikipedia (us)","ويكيبيديا عربي (إحنا)",1.25,"g"],["JSON files (us)",`ملفات ${L("JSON")} (إحنا)`,1.05,"g"],
+["4 KiB pieces (us)",`قطع ${L("4 KiB")} (إحنا)`,0.88,"r"],["4 KiB, new process each (us)",`قطع ${L("4 KiB")}، كل قطعة في process (إحنا)`,0.36,"r"]];
+const c=document.getElementById("c"), i=ar?1:0;
+c.innerHTML = kind=="1" ?
+ (ar?`<h1>بنينا Rattle من المصدر على جهازين مختلفين،<br>وطلع نفس الـ hash</h1><h2>مشروع مستقل لقياس لغة Rattle، من نسخة <bdi dir="ltr" class="mono">3237c14</bdi></h2>`
+    :`<h1>We built Anthropic's Rattle compiler<br>on Intel and on AMD. Same hash.</h1><h2>Independent reproducibility check of commit <span class="mono">3237c14</span></h2>`)
+ +H.map(h=>`<div class="row"><span class="tag">${h[i]}</span><span class="hash mono" style="text-align:left">f33002fb…35747e0</span><span class="ok">✓</span></div>`).join("")
+ +`<div class="foot">${ar?"غير رسمي، مش تابعين لـ Anthropic. اللغة نفسها research preview ومش متراجعة أمنيًا.":"Unofficial, not affiliated with Anthropic. Same bytes, not proof of correctness. Research preview, not security audited."}</div>`
+ :
+ (ar?`<h1>فك ضغط zlib: Rattle مقابل libdeflate</h1><h2>الخط الأبيض = libdeflate. الشريط اللي قبله أبطأ، واللي بعده أسرع.</h2>`
+    :`<h1>1.5x on their CPU, 1.24x on ours</h1><h2>zlib decompression, Rattle vs libdeflate (white line). Past the line is faster.</h2>`)
+ +`<div class="bars">`+D.map(d=>`<div class="b"><span class="n">${d[i]}</span><div class="t"><div class="f ${d[3]}" style="width:${d[2]/1.6*100}%"></div><i class="ref" style="left:${1/1.6*100}%"></i></div><span class="v">${d[2].toFixed(2)}x</span></div>`).join("")+`</div>`
+ +`<div class="foot">${ar?`الأزرق: أرقام Anthropic المنشورة. الباقي قياسنا على VM واحد. ويكيبيديا و${L("JSON")}: ملف واحد لكل process.<br>غير رسمي، مش تابعين لـ Anthropic.`:"Blue: Anthropic's published figures. The rest: our runs on one VM type. Wikipedia and JSON: one file per process.<br>Unofficial, not affiliated with Anthropic."}</div>`;
+c.classList.add("on");
 </script></html>

@@ -7,3 +7,9 @@ Decode, warm process, zlib format, MiB/s (geomean of medians), rattle-faster vs 
 Beaten counts (inputs where another codec is faster, <=1% bigger output): files 74/420, 32KiB 214/840, 4KiB 1215/1680.
 Upstream README claims "about 1.5x libdeflate" for whole files: NOT reproduced here (1.24x on this CPU/VM). Do not publish 1.5x as ours; publish the measured numbers with this caveat.
 Compress, held-out zlib warm, level 1: rattle-faster 414 MiB/s 29.09% size; libdeflate-gcc 185 MiB/s 28.34%.
+
+## Correction and context (2026-12-22, from results/report.md)
+- Anthropic's own benchmark README publishes, for rattle-faster decoding over libdeflate (zlib format, warm, held-out files): 1.51x on AMD EPYC 9R45 (Zen 5) and 1.41x on Intel Xeon 6975P-C. Our 1.24x is a third CPU, not a refutation.
+- Fresh processes, ours: held-out files 599 vs 551 = 1.09x; 32KiB 310 vs 482 = 0.64x; 4KiB 114 vs 320 = 0.36x (upstream, AMD: 1.28x, 0.76x, 0.35x).
+- Compress level 6, held-out zlib warm: rattle-faster 95 MiB/s at 24.93%; libdeflate-gcc 71 at 25.21%. Level 1: ISA-L (gcc build) 372 at 29.84%.
+- rattle-assembly is absent: upstream's script leaves it out on a CPU that can't run it, and this one has no avx512_vbmi2 or avx512_vpopcntdq.

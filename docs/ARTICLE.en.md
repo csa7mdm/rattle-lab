@@ -1,72 +1,95 @@
-# We built Anthropic's Rattle compiler from source on two CPUs. Here is what held up.
+# Anthropic's verified zlib: 1.5x libdeflate on their CPU, 1.24x on ours
 
-Anthropic released Rattle, a Rust-like language where you can write `requires` and `ensures` contracts that the toolchain proves all the way down to x86 bytes. The pitch: code written by an AI that you check by proof, not by trust.
+![Rattle zlib decompression versus libdeflate](../assets/card-2-en.png)
 
-The README says it is a research preview and not security audited. The build log says plainly that no theorem covers the compiler. So we did not take any claim on trust. We built it, ran the benchmarks, and wrote down what we measured.
+Anthropic's new language, Rattle, ships with a zlib that is proved correct down to the x86 bytes. The README says it decompresses whole files about 1.5x as fast as libdeflate.
 
-This is an unofficial, independent project. We are not affiliated with Anthropic, and everything below describes our runs on specific machines.
+We ran the same benchmark script on a different machine and got 1.24x. Both numbers can be right, and the reason is worth more than either of them.
 
-## 1. Is the binary what the source says it is?
+Rattle looks like Rust, with `requires` and `ensures` contracts that the toolchain proves. The pitch is code, possibly written by an AI, that you check by proof instead of by trust. It is a research preview, and its README says it is not security audited. So we built the compiler from source, ran the benchmarks and kept the logs.
 
-We built commit `3237c14` from source with the upstream `bootstrap.sh`, twice, on different CPU families:
+This is an unofficial, independent project. We are not affiliated with Anthropic.
 
-- Intel Xeon 2.80GHz, 30 vCPU: 3h12m, about 7.3 GiB peak memory.
-- AMD EPYC 7B13, 16 vCPU: 3h29m, about 7.3 GiB peak memory.
+## 1. The 1.5x is a best case, and Anthropic's own table says so
 
-Both runs ended with stage 4 and stage 5 byte-identical, and both produced a `rattle` binary with SHA-256 `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0` (111,869,920 bytes).
+Here is decompression speed as a multiple of libdeflate for the `rattle-faster` variant, zlib format. The first two columns are Anthropic's published figures. The third is ours.
 
-We also hashed two third-party prebuilt archives (checked against their own checksums, never executed) and read a third project's Dockerfile (we never pulled its image). The two archives contain a binary with the same hash, and the Dockerfile pins it. The whole series used four VMs for about 43.6 VM-hours in total (3.6 h for the first build, 36 h for the benchmark run, 0.2 h for the compile-speed run, 3.8 h for the AMD build). Priced from the VM audit-log times at GCP list prices as we remember them (not re-checked), that is about $37 of compute. The billing report shows $38.36 for Compute Engine on the account for Dec 1 to 21, 2026. It has no per-VM breakdown, so we cannot attribute the roughly $1.8 difference (a small always-on VM, disks). Cloud credits covered it, so we paid $0 out of pocket.
+| Input | AMD Zen 5 | Intel Xeon 6975P-C | Intel Cascade Lake (us) |
+|---|---|---|---|
+| 42 held-out files, warm process | 1.51x | 1.41x | **1.24x** |
+| 42 held-out files, new process each | 1.28x | 1.25x | **1.09x** |
+| 32 KiB pieces, warm process | 1.42x | 1.29x | **1.20x** |
+| 4 KiB pieces, warm process | 1.01x | 0.92x | **0.88x** |
+| 4 KiB pieces, new process each | 0.35x | not published | **0.36x** |
 
-The bootstrap is reproducible across hardware, and the prebuilts floating around match it. Whether the proofs or the compiler are correct is a separate question we did not test.
+In raw speed, our first row is 981 MiB/s against 792. The last row is 114 against 320, so libdeflate is about 2.8x faster when every 4 KiB input gets its own process. Our figure there is almost the same as Anthropic's.
 
-## 2. Does it decompress faster than libdeflate?
+Anthropic says the code was tuned on a single Zen 5 processor. Ours is an older Xeon in a KVM virtual machine, with 3 repeats instead of the default 5. We can't separate the CPU's share of the gap from the VM's.
 
-Upstream claims roughly 1.5x. We ran their own benchmark script (2 cores, 3 repeats instead of the default 5) on a 16-vCPU Xeon:
+Compression held up well. At level 6, Rattle ran at 95 MiB/s against 71 for libdeflate, with slightly smaller output (24.93% of the original against 25.21%). At level 1 it ran at 414 against 185, with slightly larger output (29.09% against 28.34%). Intel's ISA-L is the closer rival at that end, with 372 MiB/s at 29.84%.
 
-- zlib decode, held-out set: 981 MiB/s vs 792 for libdeflate, **1.24x**.
-- 32 KiB pieces: 1.20x.
-- 4 KiB pieces: **0.88x**, slower than libdeflate.
-- Compression, level 1: 414 vs 185 MiB/s, with output 0.75 percentage points larger (29.09% vs 28.34%).
+A third variant, `rattle-assembly`, is missing from our results because our CPU lacks AVX-512 extensions it needs.
 
-The direction holds, but the headline number did not reproduce on our setup, and small pieces are the weak spot.
+## 2. Our own files
 
-## 3. Our own data
+A public corpus is not your data, so we ran the same drivers on ours, one file per process. The ratio is against the faster of the two libdeflate builds, which is how the upstream benchmark does it.
 
-We ran the same drivers on files that look like our work (fresh process, median of 7 to 15 runs), decode speed against libdeflate-clang:
-
-| data | ratio |
+| Data | Decompression vs libdeflate |
 |---|---|
-| English text | 1.48x |
-| Arabic Wikipedia (wikitext) | 1.31x |
-| SQLite database | 1.28x |
-| JSON | 1.06x |
-| Small mixed Arabic/English (170 KB) | 0.88x |
+| English text | 1.41x |
+| SQLite databases | 1.26x |
+| Arabic Wikipedia (wikitext) | 1.25x |
+| JSON | 1.05x |
+| One small mixed Arabic/English file (170 KB) | 0.85x |
 
-The gain grows with large, homogeneous inputs and disappears on small or mixed ones.
+JSON barely gains anything, and our one small file lost.
+
+## 3. Is the binary what the source says it is?
+
+![Same hash on two CPUs](../assets/card-1-en.png)
+
+There is no official binary, so people download prebuilts from strangers. We built commit `3237c14` with the upstream `bootstrap.sh`, twice:
+
+- Intel Xeon 2.80GHz, 30 vCPU: 3h12m.
+- AMD EPYC 7B13, 16 vCPU: 3h29m.
+
+The largest single process took about 7.3 GiB. We did not measure total memory, and upstream says to allow 32 GiB.
+
+Both builds produced the same 111,869,920-byte file, with SHA-256:
+
+`f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`
+
+Two third-party prebuilts contain a binary with that hash. We hashed them and never ran them. The Dockerfile of a third project pins the same value, and [RattleProof](https://www.rattleproof.ai/) publishes it for its own build.
+
+A matching hash means the same bytes. It does not mean the compiler is correct. The upstream script says so when it finishes: "The compiler is build/rattle, and no theorem covers it."
 
 ## 4. Compile speed
 
-The README aims for 10x faster debug builds than Rust. That is a stated goal, so we measured it on 26 small programs (66 to 103 lines) that compile unchanged with rustc once the dialect line is removed:
+The README aims for debug builds 10x faster than Rust. That is a goal, so we measured where it stands on 26 small programs from the repository (66 to 103 lines) that also compile as Rust:
 
-- Cold `rattle build --unproved`: median 17 ms vs 91 ms for `rustc -C opt-level=0`, about 5x.
-- Incremental edit to output (3 of those programs, 30 edits): 1.7 to 3.4 ms vs about 72 ms for `rustc -C incremental`, 21 to 43x. Rattle was a resident process here, which flatters it.
+- Cold `rattle build --unproved`: median 17 ms, against 91 ms for `rustc -C opt-level=0`. About 5x.
+- Edit to new binary, 3 of those programs, 30 edits: 1.7 to 3.4 ms, against about 72 ms for `rustc -C incremental`. That is 21 to 43x, but Rattle stays resident between edits here while rustc starts again each time.
 
-Caveats: tiny programs, one VM type, and `--unproved` builds carry no proof guarantee.
+[Sulat](https://news.sulat.com/2026/12/19/rattle-vs-rust/) timed the same 26 programs and got 4.6x on 16 cores and 7.2x on 4.
 
-## 5. What would it mean for a real workload?
+These are tiny programs, and `--unproved` builds carry no proof guarantee.
 
-We profiled gzip's share of runtime (p) on real SQLite files from our own tooling, Node 24, level 6: p is 0.94 to 0.98 for backup and 0.55 to 0.63 for restore on two 4 to 6 MB files.
+## 5. What would it mean for a real job?
 
-Applying Amdahl's law with the per-file speeds we measured for these two files (restore: 1.09x and 1.39x decode; backup: 1.01x and 1.81x at level 6, same output size within 0.5 points) gives restore speedups of about 1.05x and 1.21x, and backup speedups of about 1.01x and 1.78x. The spread is the point: the gain depends on the file, not on the codec alone. We did not run this profile on small files; in our decode tests a small mixed 170 KB file was slower with Rattle (0.88x), so expect no gain there and possibly a loss. Two caveats: our baseline in Node is zlib, while the Rattle speeds are measured against libdeflate on Linux, and no Rattle binding exists for Node, so treat these as ceiling estimates, not measurements. The p values come from `scripts/amdahl-p.mjs` (run output saved in `evidence/amdahl-p-output.jsonl`).
+Faster decompression only speeds up the part of a job spent decompressing. We measured that share on two SQLite files of 4.5 and 5.7 MB in Node 24: 94 to 98% of a backup, and 55 to 63% of a restore.
 
-## 6. Should you rely on it?
+Using the speed we measured for each file, Amdahl's law gives 1.03x and 1.20x for restore, and 1.01x and 1.78x for backup. The same codec gives almost nothing on one database and a lot on the other.
 
-For: reproducible bootstrap, hash agreement across hardware and sources, the Bazel build of the cat test program and the zlib targets completing in our runs, Apache-2.0.
+Treat these as ceilings, not results. Node uses zlib while our ratios are against libdeflate on Linux, and we know of no Rattle binding for Node.
 
-Against or unknown: research preview, not security audited, no theorem for the compiler, 11 functions stubbed in the bootstrap that we could not explain, x86-64 only, with builds peaking near 7.3 GiB of memory, a Bazel-centric workflow, and we did not audit the proofs ourselves.
+## 6. Should you use it?
 
-Our read: worth learning from and experimenting with, and too early to bet production on.
+It is good for learning and experiments. The bootstrap reproduces across CPUs, the license is Apache-2.0, and the zlib is fast on large files.
 
-## Reproduce it
+It is too early for production. Upstream calls it a research preview that is not maintained and not security audited. It targets x86-64 Linux only. We did not audit any proofs.
 
-Scripts, CSVs, logs, hashes and licenses are in the `rattle-lab` repository https://github.com/csa7mdm/rattle-lab. Verify any binary with `sha256sum rattle` against the hash above.
+## Reproduce it, or prove us wrong
+
+Scripts, raw timings, logs and hashes are in [rattle-lab](https://github.com/csa7mdm/rattle-lab). The whole series took about 43.6 VM-hours, 36 of them for the zlib benchmark.
+
+If you build Rattle on other hardware, send us your CPU and hash. A mismatch would be the most interesting result of all.

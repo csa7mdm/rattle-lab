@@ -6,3 +6,4 @@
 - sha256(build/rattle) = f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
 - Matches first build (Intel Xeon, custom n2 30 vCPU) and both third-party prebuilts.
 - Files: status, bootstrap.time (includes log). VM deleted after copy.
+- Note (2026-12-22): max RSS is the largest single process, not total build memory. Upstream says to allow 32 GiB.

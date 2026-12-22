@@ -8,3 +8,8 @@ Decode streams: python zlib level 6. Decode MiB/s, rattle-faster vs libdeflate-c
 - mixed_arabic_english (only 170KB file) 468 vs 531 / 554 = 0.88x / 0.84x  (small input, rattle slower)
 Compress L1 (rattle-faster vs libdeflate-clang): ~1.4-1.8x faster but output 1-4 points larger (not iso-ratio). L6: 1.0-1.6x, same size within 0.5 point.
 Caveats: one VM type, wikitext not clean text, small corpus, our notes are not a standard corpus.
+
+## Correction (2026-12-22, recomputed from e2.csv)
+- Quote decode ratios against the faster libdeflate build, as upstream's benchmark does. Here that is the gcc build in every category: English 1.41x, SQLite 1.26x, Arabic Wikipedia 1.25x, JSON 1.05x, mixed 0.85x. The first ratio in each line above is against the slower clang build and flatters Rattle.
+- Ratios are total bytes over total median time per category.
+- Compression ranges per category, against libdeflate-clang only (the gcc build was not timed): L1 1.66-2.18x faster; L6 0.96-1.64x, so JSON is slightly slower at L6.
