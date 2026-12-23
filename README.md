@@ -1,5 +1,7 @@
 # rattle-lab: Anthropic's verified zlib, 1.5x libdeflate on their CPU, 1.24x on ours
 
+[![GitHub stars](https://img.shields.io/github/stars/csa7mdm/rattle-lab?style=flat-square&color=eab308&logo=github)](https://github.com/csa7mdm/rattle-lab/stargazers)
+
 **We built the [Rattle](https://github.com/anthropics/rattle) compiler from source on Intel and on AMD, got the same SHA-256 both times, and ran Anthropic's own zlib benchmark on a CPU it had not published results for. Every log and raw timing is in this repo.**
 
 ![Rattle zlib decompression versus libdeflate on three CPUs](assets/card-2-en.png)
@@ -52,6 +54,8 @@ Recompute the ratios on this page from the files in `evidence/`, with any Python
 ```bash
 python3 scripts/check-numbers.py
 ```
+
+> **Tracking Rattle build reproducibility or benchmarks?** A [GitHub star](https://github.com/csa7mdm/rattle-lab/stargazers) helps other systems devs find these independent runs (and [open an issue](https://github.com/csa7mdm/rattle-lab/issues/new) or PR to add your CPU hash to the [hash board](HASH-BOARD.md)).
 
 Build the compiler and check the hash. Needs x86-64 Linux with AVX2, rustup and network access. Upstream says to allow 32 GiB of memory and four to six hours on 12 cores. We had 64 GiB or more and did not measure total memory use.
 
